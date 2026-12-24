@@ -61,7 +61,7 @@
           </svg>
         </div>
         <div class="min-w-0">
-          <h1 class="text-base font-extrabold tracking-tight truncate">QLD 알리미</h1>
+          <h1 class="text-base font-extrabold tracking-tight truncate">QLD · UPRO 알리미</h1>
           <p id="syncStatusText" class="text-[11px] text-slate-500 dark:text-slate-400 truncate">최신 데이터 확인 중...</p>
         </div>
       </div>
@@ -85,6 +85,16 @@
 
   <main class="max-w-5xl mx-auto px-4 pt-4 pb-24 space-y-4">
 
+    <!-- 종목 전환 스위치 (나스닥 QQQ-QLD ↔ S&P500 VOO-UPRO) -->
+    <div class="grid grid-cols-2 gap-1.5 p-1.5 rounded-2xl bg-slate-200/80 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+      <button type="button" data-asset="nasdaq" class="asset-btn py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm">
+        나스닥 (QQQ · QLD 2배)
+      </button>
+      <button type="button" data-asset="sp500" class="asset-btn py-2.5 rounded-xl text-xs sm:text-sm font-bold transition text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
+        S&amp;P 500 (VOO · UPRO 3배)
+      </button>
+    </div>
+
     <!-- ============ 뷰 1: 홈 (오늘의 한눈에 판정) ============ -->
     <section id="view-home" class="app-view space-y-4 slide-up">
       <!-- 메인 신호 배너 카드 -->
@@ -97,11 +107,11 @@
             </span>
             <h2 id="heroTitle" class="text-2xl sm:text-3xl font-black tracking-tight mt-3">매수 신호 ON</h2>
             <p id="heroSubtitle" class="text-xs sm:text-sm text-white/90 mt-1.5 leading-relaxed">
-              QQQ가 평균보다 낮아진 할인 구간입니다. 정찰병·분할 매수에 유리한 타이밍입니다.
+              평균보다 낮아진 할인 구간입니다. 정찰병·분할 매수에 유리한 타이밍입니다.
             </p>
           </div>
           <div class="text-right shrink-0 tabular-nums">
-            <p class="text-[11px] text-white/75 font-semibold">QQQ 기준 DI(120)</p>
+            <p id="heroDiLabel" class="text-[11px] text-white/75 font-semibold">QQQ 기준 DI(120)</p>
             <p id="heroDiBig" class="text-3xl sm:text-4xl font-black tracking-tight mt-0.5">-3.29%</p>
             <p id="heroDateSmall" class="text-[11px] text-white/80 mt-1">2026-12-18 기준</p>
           </div>
@@ -111,13 +121,13 @@
       <!-- 시세 카드 2열 (아이패드 가로 4열) -->
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
         <div class="rounded-2xl bg-white dark:bg-slate-900 p-4 border border-slate-200/80 dark:border-slate-800 shadow-sm tabular-nums">
-          <p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">QQQ 현재가 (기준)</p>
+          <p id="labelBasePrice" class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">QQQ 현재가 (기준)</p>
           <p id="cardQqqPrice" class="text-xl font-black mt-1">$677.90</p>
           <p id="cardQqqDiff" class="text-xs font-bold mt-1 text-emerald-600 dark:text-emerald-400">+1.57%</p>
         </div>
 
         <div class="rounded-2xl bg-white dark:bg-slate-900 p-4 border border-slate-200/80 dark:border-slate-800 shadow-sm tabular-nums">
-          <p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">QLD 현재가 (2배)</p>
+          <p id="labelLevPrice" class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">QLD 현재가 (2배)</p>
           <p id="cardQldPrice" class="text-xl font-black mt-1">$77.10</p>
           <p id="cardQldFromHigh" class="text-xs font-bold mt-1 text-rose-600 dark:text-rose-400">고점 대비 -24.1%</p>
         </div>
@@ -135,11 +145,11 @@
         </div>
       </div>
 
-      <!-- 보조 핵심 지표 3종 (RSI / 200일선 / VXN) -->
+      <!-- 보조 핵심 지표 3종 (RSI / 200일선 / VXN·VIX) -->
       <div class="rounded-2xl bg-white dark:bg-slate-900 p-4 sm:p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h3 class="text-sm font-bold">🧭 바닥 확인 신호등 (QQQ 기준)</h3>
+            <h3 id="bottomTitleText" class="text-sm font-bold">🧭 바닥 확인 신호등 (QQQ 기준)</h3>
             <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">3가지 지표 중 <strong>2개 이상 불이 켜지면</strong> 진짜 바닥권 확률이 높아집니다.</p>
           </div>
           <span id="bottomScoreBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 tabular-nums">
@@ -185,10 +195,10 @@
             <p id="sma200Desc" class="text-[11px] text-slate-500 dark:text-slate-400 leading-snug">위=상승장 눌림목 / 아래=천천히 분할</p>
           </div>
 
-          <!-- 3. VXN 공포지수 -->
+          <!-- 3. VXN / VIX 공포지수 -->
           <div id="cardVxnBox" class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800 space-y-2">
             <div class="flex items-center justify-between">
-              <span class="font-bold text-slate-700 dark:text-slate-200">3. VXN (공포지수)</span>
+              <span id="labelFearTitle" class="font-bold text-slate-700 dark:text-slate-200">3. VXN (공포지수)</span>
               <span id="vxnStatusTag" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300">대기</span>
             </div>
             <div class="flex items-baseline justify-between">
@@ -206,19 +216,19 @@
       <!-- 분할 매수 4단계 가이드 -->
       <div class="rounded-2xl bg-white dark:bg-slate-900 p-4 border border-slate-200/80 dark:border-slate-800 shadow-sm">
         <div class="flex items-center justify-between mb-3">
-          <h3 class="text-sm font-bold">QQQ DI(120) 분할 매수 단계</h3>
+          <h3 id="stageTitleText" class="text-sm font-bold">QQQ DI(120) 분할 매수 단계</h3>
           <span class="text-[11px] text-slate-400">씨드 <span id="guideSeedLabel">3,000만 원</span> 기준</span>
         </div>
         <div id="stageList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs"></div>
       </div>
     </section>
 
-    <!-- ============ 뷰 2: 차트 (QQQ + DI 오실레이터) ============ -->
+    <!-- ============ 뷰 2: 차트 (QQQ/VOO + DI 오실레이터) ============ -->
     <section id="view-chart" class="app-view hidden space-y-4 slide-up">
       <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden">
         <div class="p-4 border-b border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 class="text-sm sm:text-base font-bold">QQQ 일봉 &amp; DI(120) 오실레이터</h2>
+            <h2 id="chartTitleText" class="text-sm sm:text-base font-bold">QQQ 일봉 &amp; DI(120) 오실레이터</h2>
             <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">손가락이나 마우스로 차트를 훑어 날짜별 신호를 확인하세요.</p>
           </div>
           <div class="flex gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl">
@@ -233,7 +243,7 @@
             <div id="chartTip" class="hidden pointer-events-none absolute top-2 left-2 z-20 rounded-xl bg-slate-900/95 text-white px-3 py-2 text-[11px] shadow-xl tabular-nums border border-slate-700"></div>
           </div>
           <div class="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-slate-500 dark:text-slate-400 font-medium">
-            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-0.5 bg-slate-900 dark:bg-white rounded"></span>QQQ 종가</span>
+            <span id="legendBaseClose" class="inline-flex items-center gap-1.5"><span class="w-3 h-0.5 bg-slate-900 dark:bg-white rounded"></span>QQQ 종가</span>
             <span class="inline-flex items-center gap-1.5"><span class="w-3 h-0.5 border-t-2 border-dashed border-blue-500"></span>120일선</span>
             <span class="inline-flex items-center gap-1.5"><span class="w-3 h-0.5 bg-rose-500 rounded"></span>DI(120) 실선</span>
             <span class="inline-flex items-center gap-1.5"><span class="w-3 h-0.5 border-t-2 border-dashed border-amber-500"></span>DI(60) 보조</span>
@@ -246,7 +256,7 @@
     <!-- ============ 뷰 3: 분할 매수 / 평단 계산기 ============ -->
     <section id="view-calc" class="app-view hidden space-y-4 slide-up">
       <div class="rounded-2xl bg-white dark:bg-slate-900 p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4">
-        <h2 class="text-base font-bold">내 QLD 보유 &amp; 씨드 계산기</h2>
+        <h2 id="calcTitleText" class="text-base font-bold">내 QLD 보유 &amp; 씨드 계산기</h2>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
           <div>
             <label class="block font-semibold text-slate-500 dark:text-slate-400 mb-1">총 투자 씨드 (만 원)</label>
@@ -309,7 +319,7 @@
       </button>
       <button type="button" data-view="chart" class="nav-btn flex flex-col items-center gap-1 px-5 py-1.5 rounded-xl text-slate-500 dark:text-slate-400 font-semibold text-[11px]">
         <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
-        <span>QQQ 차트</span>
+        <span id="navChartLabel">QQQ 차트</span>
       </button>
       <button type="button" data-view="calc" class="nav-btn flex flex-col items-center gap-1 px-5 py-1.5 rounded-xl text-slate-500 dark:text-slate-400 font-semibold text-[11px]">
         <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="2" width="16" height="20" rx="2"></rect><line x1="8" y1="6" x2="16" y2="6"></line><line x1="8" y1="11" x2="16" y2="11"></line><line x1="8" y1="16" x2="12" y2="16"></line></svg>
@@ -332,41 +342,10 @@
       ['2026-04-30',666.31],['2026-05-01',672.71],['2026-05-04',671.44],['2026-05-05',680.15],['2026-05-06',694.28],
       ['2026-05-07',693.45],['2026-05-08',709.71],['2026-05-11',711.76],['2026-05-12',705.72],['2026-05-13',713.18],
       ['2026-05-14',718.25],['2026-05-15',707.41],['2026-05-18',704.37],['2026-05-19',700.03],['2026-05-20',711.62],
-      ['2026-05-21',712.98],['2026-05-22',716.00],['2026-05-26',728.72],['2026-05-27',727.89],['2026-05-28',734.02],
-      ['2026-05-29',736.73],['2026-06-01',741.15],['2026-06-02',744.56],['2026-06-03',742.62],['2026-06-04',739.02],
-      ['2026-06-05',703.55],['2026-06-08',714.54],['2026-06-09',706.31],['2026-06-10',692.20],['2026-06-11',715.58],
-      ['2026-06-12',719.79],['2026-06-15',742.41],['2026-06-16',728.30],['2026-06-17',720.96],['2026-06-18',739.03],
-      ['2026-06-22',737.18],['2026-06-23',712.91],['2026-06-24',709.88],['2026-06-25',715.63],['2026-06-26',705.78],
-      ['2026-06-29',723.33],['2026-06-30',735.63],['2026-07-01',724.42],['2026-07-02',711.86],['2026-07-06',722.07],
-      ['2026-07-07',708.69],['2026-07-08',710.70],['2026-07-09',722.53],['2026-07-10',724.75],['2026-07-13',711.00],
-      ['2026-07-14',718.94],['2026-07-15',716.99],['2026-07-16',705.21],['2026-07-17',694.61],['2026-07-20',695.34],
-      ['2026-07-21',708.23],['2026-07-22',704.62],['2026-07-23',691.24],['2026-07-24',683.52],['2026-07-27',681.41],
-      ['2026-07-28',674.79],['2026-07-29',661.04],['2026-07-30',682.84],['2026-07-31',687.27],['2026-08-03',699.34],
-      ['2026-08-04',723.10],['2026-08-05',716.55],['2026-08-06',713.91],['2026-08-07',722.28],['2026-08-10',720.12],
-      ['2026-08-11',717.70],['2026-08-12',722.95],['2026-08-13',731.31],['2026-08-14',730.31],['2026-08-17',729.11],
-      ['2026-08-18',716.76],['2026-08-19',715.33],['2026-08-20',710.19],['2026-08-21',712.70],['2026-08-24',705.58],
-      ['2026-08-25',709.98],['2026-08-26',710.63],['2026-08-27',720.36],['2026-08-28',715.68],['2026-08-31',716.01],
-      ['2026-09-01',706.90],['2026-09-02',708.50],['2026-09-03',716.92],['2026-09-04',718.21],['2026-09-08',717.61],
-      ['2026-09-09',715.56],['2026-09-10',707.95],['2026-09-11',714.14],['2026-09-14',708.44],['2026-09-15',703.81],
-      ['2026-09-16',703.99],['2026-09-17',716.17],['2026-09-18',720.70],['2026-09-21',741.47],['2026-09-22',747.46],
-      ['2026-09-23',741.21],['2026-09-24',741.10],['2026-09-25',744.50],['2026-09-28',736.53],['2026-09-29',737.93],
-      ['2026-09-30',739.77],['2026-10-01',742.03],['2026-10-02',749.58],['2026-10-05',756.20],['2026-10-06',759.66],
-      ['2026-10-07',757.73],['2026-10-08',747.58],['2026-10-09',751.27],['2026-10-12',746.04],['2026-10-13',743.57],
-      ['2026-10-14',728.95],['2026-10-15',728.00],['2026-10-16',709.80],['2026-10-19',718.36],['2026-10-20',717.63],
-      ['2026-10-21',725.20],['2026-10-22',704.47],['2026-10-23',704.40],['2026-10-26',712.20],['2026-10-27',721.25],
-      ['2026-10-28',725.61],['2026-10-29',715.34],['2026-10-30',690.49],['2026-11-02',681.09],['2026-11-03',685.28],
-      ['2026-11-04',691.95],['2026-11-05',647.05],['2026-11-06',656.10],['2026-11-09',679.35],['2026-11-10',674.76],
-      ['2026-11-11',690.38],['2026-11-12',688.17],['2026-11-13',679.89],['2026-11-16',661.75],['2026-11-17',656.95],
-      ['2026-11-18',659.51],['2026-11-19',645.04],['2026-11-20',608.45],['2026-11-23',651.03],['2026-11-24',638.10],
-      ['2026-11-25',633.93],['2026-11-27',650.99],['2026-11-30',658.15],['2026-12-01',670.01],['2026-12-02',666.26],
-      ['2026-12-03',672.16],['2026-12-04',654.41],['2026-12-07',644.16],['2026-12-08',649.73],['2026-12-09',653.69],
-      ['2026-12-10',632.60],['2026-12-11',640.57],['2026-12-14',631.80],['2026-12-15',626.53],['2026-12-16',638.94],
-      ['2026-12-17',667.39],['2026-12-18',677.90]
-    ];
-
-    const CACHE_KEY = 'qld_ipad_app_cache_v2';
+    const CACHE_KEY = 'qld_ipad_app_cache_v3';
     let appState = {
       theme: 'light',
+      asset: 'nasdaq', // 'nasdaq' | 'sp500'
       range: 'all',
       seedMan: 3000,
       fx: 1400,
@@ -377,6 +356,10 @@
       qldHigh52: 101.62,
       vxn: null,
       vxnLabel: 'VXN',
+      vooRows: [],
+      uproPrice: null,
+      uproHigh52: null,
+      vix: null,
       lastSync: '내장 200거래일 데이터 (2026-12-18)'
     };
 
@@ -386,6 +369,33 @@
         appState = { ...appState, ...saved };
       }
     } catch (e) {}
+
+    function getActiveAssetMeta() {
+      if (appState.asset === 'sp500') {
+        return {
+          base: 'VOO',
+          lev: 'UPRO',
+          levX: '3배',
+          fearDefault: 'VIX',
+          rows: appState.vooRows,
+          levPrice: appState.uproPrice,
+          levHigh52: appState.uproHigh52,
+          fearVal: appState.vix ?? appState.vxn,
+          fearLabel: appState.vix != null ? 'VIX' : (appState.vxnLabel || 'VIX')
+        };
+      }
+      return {
+        base: 'QQQ',
+        lev: 'QLD',
+        levX: '2배',
+        fearDefault: 'VXN',
+        rows: appState.qqqRows,
+        levPrice: appState.qldPrice,
+        levHigh52: appState.qldHigh52,
+        fearVal: appState.vxn,
+        fearLabel: appState.vxnLabel || 'VXN'
+      };
+    }
 
     function saveCache() {
       try { localStorage.setItem(CACHE_KEY, JSON.stringify(appState)); } catch (e) {}
@@ -452,6 +462,109 @@
       document.getElementById('syncStatusText').textContent = '최신 시세 불러오는 중...';
 
       try {
+        // 1순위: GitHub Actions가 매일 자동 생성하는 ./data.json 읽기 (차단 없음, 0.1초 로딩)
+        try {
+          const localRes = await fetch('./data.json?t=' + Date.now(), { cache: 'no-store' });
+          if (localRes.ok) {
+            const d = await localRes.json();
+            if (Array.isArray(d.qqqRows) && d.qqqRows.length >= 120) {
+              appState.qqqRows = d.qqqRows;
+              if (d.qldPrice) appState.qldPrice = Number(d.qldPrice);
+              if (d.qldHigh52) appState.qldHigh52 = Number(d.qldHigh52);
+              if (d.vxn !== null && d.vxn !== undefined) {
+                appState.vxn = Number(d.vxn);
+                appState.vxnLabel = d.vxnLabel || 'VXN';
+              }
+              if (Array.isArray(d.vooRows) && d.vooRows.length >= 120) {
+                appState.vooRows = d.vooRows;
+              }
+              if (d.uproPrice) appState.uproPrice = Number(d.uproPrice);
+              if (d.uproHigh52) appState.uproHigh52 = Number(d.uproHigh52);
+              if (d.vix !== null && d.vix !== undefined) appState.vix = Number(d.vix);
+              appState.lastSync = `자동 갱신 완료 (${d.updatedAt || '최신'})`;
+              saveCache();
+              renderAll();
+              if (!silent) toast('최신 data.json 시세로 업데이트되었습니다!', 'ok');
+              return;
+            }
+          }
+        } catch (localErr) {
+          // data.json이 아직 없으면 2순위 외부 프록시로 자동 전환
+        }
+
+        const [qqqRes, qldRes, vxnRes, vixRes, vooRes, uproRes] = await Promise.all([
+          fetchYahoo('QQQ', '2y'),
+          fetchYahoo('QLD', '1y'),
+          fetchYahoo('^VXN', '1mo'),
+          fetchYahoo('^VIX', '1mo'),
+          fetchYahoo('VOO', '2y'),
+          fetchYahoo('UPRO', '1y')
+        ]);
+
+        if (!qqqRes) {
+          document.getElementById('syncStatusText').textContent = appState.lastSync;
+          if (!silent) toast('외부 시세 연결이 제한되어 내장 데이터를 표시합니다.', 'warn');
+          return;
+        }
+
+        const parseRes = (res) => {
+          const ts = res.timestamp;
+          const cl = res.indicators.quote[0].close;
+          const rows = [];
+          for (let i = 0; i < ts.length; i++) {
+            if (cl[i] != null && isFinite(cl[i])) {
+              rows.push({ date: new Date(ts[i] * 1000).toISOString().slice(0, 10), close: Number(cl[i]) });
+            }
+          }
+          const dedup = [];
+          for (const r of rows) {
+            if (dedup.length && dedup[dedup.length - 1].date === r.date) dedup[dedup.length - 1] = r;
+            else dedup.push(r);
+          }
+          return dedup;
+        };
+
+        const qqqDedup = parseRes(qqqRes);
+        if (qqqDedup.length >= 120) appState.qqqRows = qqqDedup;
+
+        if (vooRes) {
+          const vooDedup = parseRes(vooRes);
+          if (vooDedup.length >= 120) appState.vooRows = vooDedup;
+        }
+
+        if (qldRes) {
+          const qCl = qldRes.indicators.quote[0].close.filter(v => v != null && isFinite(v));
+          if (qCl.length) {
+            appState.qldPrice = Number(qCl[qCl.length - 1]);
+            appState.qldHigh52 = Math.max(...qCl);
+          }
+        }
+        if (uproRes) {
+          const uCl = uproRes.indicators.quote[0].close.filter(v => v != null && isFinite(v));
+          if (uCl.length) {
+            appState.uproPrice = Number(uCl[uCl.length - 1]);
+            appState.uproHigh52 = Math.max(...uCl);
+          }
+        }
+        if (vixRes) {
+          const vCl = vixRes.indicators.quote[0].close.filter(v => v != null && isFinite(v));
+          if (vCl.length) appState.vix = Number(vCl[vCl.length - 1]);
+        }
+        if (vxnRes) {
+          const vCl = vxnRes.indicators.quote[0].close.filter(v => v != null && isFinite(v));
+          if (vCl.length) {
+            appState.vxn = Number(vCl[vCl.length - 1]);
+            appState.vxnLabel = 'VXN';
+          }
+        } else if (appState.vix != null) {
+          appState.vxn = appState.vix;
+          appState.vxnLabel = 'VIX';
+        }
+          }
+        } catch (localErr) {
+          // data.json이 아직 없으면 2순위 외부 프록시로 자동 전환
+        }
+
         const [qqqRes, qldRes, vxnRes, vixRes] = await Promise.all([
           fetchYahoo('QQQ', '2y'),
           fetchYahoo('QLD', '1y'),
@@ -518,7 +631,43 @@
     let hoverI = -1;
 
     function renderAll() {
-      const rows = appState.qqqRows;
+      const meta = getActiveAssetMeta();
+      const rows = meta.rows;
+
+      // 종목별 동적 라벨 갱신
+      document.getElementById('heroDiLabel').textContent = `${meta.base} 기준 DI(120)`;
+      document.getElementById('labelBasePrice').textContent = `${meta.base} 현재가 (기준)`;
+      document.getElementById('labelLevPrice').textContent = `${meta.lev} 현재가 (${meta.levX})`;
+      document.getElementById('bottomTitleText').textContent = `🧭 바닥 확인 신호등 (${meta.base} 기준)`;
+      document.getElementById('labelFearTitle').textContent = `3. ${meta.fearLabel} (공포지수)`;
+      document.getElementById('stageTitleText').textContent = `${meta.base} DI(120) 분할 매수 단계`;
+      document.getElementById('chartTitleText').textContent = `${meta.base} 일봉 & DI(120) 오실레이터`;
+      document.getElementById('legendBaseClose').innerHTML = `<span class="w-3 h-0.5 bg-slate-900 dark:bg-white rounded"></span>${meta.base} 종가`;
+      document.getElementById('calcTitleText').textContent = `내 ${meta.lev} 보유 & 씨드 계산기`;
+      document.getElementById('navChartLabel').textContent = `${meta.base} 차트`;
+
+      document.querySelectorAll('.asset-btn').forEach(b => {
+        if (b.dataset.asset === appState.asset) {
+          b.className = 'asset-btn py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm';
+        } else {
+          b.className = 'asset-btn py-2.5 rounded-xl text-xs sm:text-sm font-bold transition text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white';
+        }
+      });
+
+      if (!rows || rows.length < 60) {
+        computedSeries = [];
+        document.getElementById('heroTitle').textContent = '데이터 불러오는 중';
+        document.getElementById('heroSubtitle').textContent = `상단 [새로고침]을 누르거나 GitHub Actions에서 data.json을 생성하면 ${meta.base} · ${meta.lev} 신호가 표시됩니다.`;
+        document.getElementById('heroDiBig').textContent = '--';
+        document.getElementById('cardQqqPrice').textContent = '--';
+        document.getElementById('cardQqqDiff').textContent = '--';
+        document.getElementById('cardQldPrice').textContent = meta.levPrice != null ? `$${meta.levPrice.toFixed(2)}` : '--';
+        document.getElementById('cardQldFromHigh').textContent = '--';
+        document.getElementById('cardDi60').textContent = '--';
+        document.getElementById('cardDi120').textContent = '--';
+        return;
+      }
+
       const closes = rows.map(r => r.close);
       const s60 = sma(closes, 60);
       const s120 = sma(closes, 120);
@@ -536,12 +685,12 @@
       const diMain = last.di120 ?? last.di60 ?? 0;
 
       // 단계 판정
-      let stage = 0, stageTxt = '관망 구간 (초록불)', title = '관망 대기', sub = '나스닥이 평균보다 높은 가격대입니다. 현금을 모으며 빨간불을 기다리세요.';
+      let stage = 0, stageTxt = '관망 구간 (초록불)', title = '관망 대기', sub = `${meta.base}가 평균보다 높은 가격대입니다. 현금을 모으며 빨간불을 기다리세요.`;
       let bannerCls = 'rounded-3xl p-5 sm:p-6 bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-lg shadow-emerald-500/20';
       if (diMain < 0) {
         bannerCls = 'rounded-3xl p-5 sm:p-6 bg-gradient-to-br from-rose-500 to-red-600 text-white shadow-lg shadow-rose-500/20';
         title = '매수 신호 ON';
-        if (diMain > -5) { stage = 1; stageTxt = '1단계 · 초기 적색 구간'; sub = 'QQQ가 평균보다 낮아진 할인 구간입니다. 정찰병·분할 매수에 유리합니다.'; }
+        if (diMain > -5) { stage = 1; stageTxt = '1단계 · 초기 적색 구간'; sub = `${meta.base}가 평균보다 낮아진 할인 구간입니다. 정찰병·분할 매수에 유리합니다.`; }
         else if (diMain > -10) { stage = 2; stageTxt = '2단계 · 조정 심화 구간'; sub = '본격 조정 구간입니다. 미리 정해둔 비중대로 분할 매수를 이어가세요.'; }
         else if (diMain > -15) { stage = 3; stageTxt = '3단계 · 과매도 구간'; sub = '투매가 나온 깊은 할인 구간입니다. 적극 분할 매수를 고려하세요.'; }
         else { stage = 4; stageTxt = '4단계 · 극단적 공포 구간'; sub = '역사적 급락장 수준입니다. 계획한 잔여 비중을 신중하게 투입하세요.'; }
@@ -597,12 +746,13 @@
           rTag.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300';
           rEl.className = 'text-xl font-black text-amber-600 dark:text-amber-400';
           rDesc.textContent = '가격이 식는 중입니다. 30 근처로 내려오는지 보세요.';
-        } else {
-          rTag.textContent = '평온/과열';
-          rTag.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300';
-          rEl.className = 'text-xl font-black text-slate-900 dark:text-white';
-          rDesc.textContent = '아직 급락(공포) 단계는 아닙니다. 천천히 모아보세요.';
-        }
+      document.getElementById('cardQldPrice').textContent = meta.levPrice != null ? `$${meta.levPrice.toFixed(2)}` : '--';
+      if (meta.levPrice != null && meta.levHigh52) {
+        const qldDrop = ((meta.levPrice - meta.levHigh52) / meta.levHigh52) * 100;
+        document.getElementById('cardQldFromHigh').textContent = `고점 대비 ${qldDrop.toFixed(1)}%`;
+      } else {
+        document.getElementById('cardQldFromHigh').textContent = '새로고침 필요';
+      }
       } else {
         rEl.textContent = '--';
       }
@@ -639,22 +789,22 @@
         s2Desc.textContent = '새로고침하면 1년 치 데이터로 자동 계산됩니다.';
       }
 
-      // 3) VXN (나스닥 공포지수)
+      // 3) VXN / VIX 공포지수
       const vEl = document.getElementById('extraVxn');
       const vTag = document.getElementById('vxnStatusTag');
       const vMarker = document.getElementById('vxnMarker');
       const vDesc = document.getElementById('vxnDesc');
-      if (appState.vxn != null) {
-        vEl.textContent = appState.vxn.toFixed(1);
-        const vPct = Math.max(0, Math.min(100, ((appState.vxn - 10) / 35) * 100));
+      if (meta.fearVal != null) {
+        vEl.textContent = meta.fearVal.toFixed(1);
+        const vPct = Math.max(0, Math.min(100, ((meta.fearVal - 10) / 35) * 100));
         vMarker.style.left = `${vPct}%`;
-        if (appState.vxn >= 30) {
+        if (meta.fearVal >= 30) {
           bottomHits += 1;
           vTag.textContent = '공포 ON';
           vTag.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-600 text-white';
           vEl.className = 'text-xl font-black text-rose-600 dark:text-rose-400';
           vDesc.textContent = '시장에 공포가 퍼졌어요! 꺾이기 시작하면 좋은 반등 자리';
-        } else if (appState.vxn >= 25) {
+        } else if (meta.fearVal >= 25) {
           vTag.textContent = '경계';
           vTag.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300';
           vEl.className = 'text-xl font-black text-amber-600 dark:text-amber-400';
@@ -724,10 +874,12 @@
     }
 
     function updateCalc() {
+      const meta = getActiveAssetMeta();
+      const curLev = meta.levPrice ?? appState.qldPrice;
       const seedMan = Math.max(100, Number(document.getElementById('inSeedMan').value) || 3000);
       const fx = Math.max(500, Number(document.getElementById('inFx').value) || 1400);
       const shares = Math.max(0, Number(document.getElementById('inShares').value) || 0);
-      const avg = Math.max(0.1, Number(document.getElementById('inAvg').value) || appState.qldPrice);
+      const avg = Math.max(0.1, Number(document.getElementById('inAvg').value) || curLev);
 
       appState.seedMan = seedMan;
       appState.fx = fx;
@@ -738,9 +890,7 @@
       const investedMan = (shares * avg * fx) / 10000;
       const usedPct = (investedMan / seedMan) * 100;
       const leftMan = Math.max(0, seedMan - investedMan);
-      const retPct = ((appState.qldPrice - avg) / avg) * 100;
-
-      document.getElementById('outInvested').textContent = `약 ${Math.round(investedMan).toLocaleString()}만 원`;
+      const retPct = ((curLev - avg) / avg) * 100;
       document.getElementById('outUsedPct').textContent = `${usedPct.toFixed(1)}%`;
       document.getElementById('outCashLeft').textContent = `약 ${Math.round(leftMan).toLocaleString()}만 원`;
       const rEl = document.getElementById('outReturnPct');
@@ -749,11 +899,11 @@
 
       const adv = document.getElementById('outAdviceBox');
       if (usedPct < 5) {
-        adv.textContent = `현재 씨드의 ${usedPct.toFixed(1)}%만 투입된 아주 안전한 정찰병 단계입니다. QQQ 빨간불(1단계)이 유지되는 동안 목표 1단계 금액(약 ${Math.round(seedMan * 0.2).toLocaleString()}만 원)까지 나눠 담으셔도 좋습니다.`;
+        adv.textContent = `현재 씨드의 ${usedPct.toFixed(1)}%만 투입된 아주 안전한 정찰병 단계입니다. ${meta.base} 빨간불(1단계)이 유지되는 동안 목표 1단계 금액(약 ${Math.round(seedMan * 0.2).toLocaleString()}만 원)까지 나눠 담으셔도 좋습니다.`;
       } else if (usedPct <= 25) {
         adv.textContent = `적절한 1단계 비중(${usedPct.toFixed(1)}%)을 보유 중입니다. 더 깊은 빨간 신호(-5%, -10%, -15%)가 올 때까지 나머지 현금을 아껴두세요.`;
       } else {
-        adv.textContent = `씨드의 ${usedPct.toFixed(1)}%를 투입했습니다. 이후에는 무리한 추격 매수보다 QQQ DI(120)가 더 깊이 내려왔을 때만 보수적으로 대응하세요.`;
+        adv.textContent = `씨드의 ${usedPct.toFixed(1)}%를 투입했습니다. 이후에는 무리한 추격 매수보다 ${meta.base} DI(120)가 더 깊이 내려왔을 때만 보수적으로 대응하세요.`;
       }
     }
 
@@ -885,11 +1035,22 @@
         ctx.beginPath(); ctx.moveTo(hx, padT); ctx.lineTo(hx, botY + botH); ctx.stroke();
         ctx.setLineDash([]);
         tip.classList.remove('hidden');
-        tip.innerHTML = `<div class="font-bold text-slate-300">${v.date}</div><div>QQQ: <b>$${v.close.toFixed(2)}</b></div><div>DI(60): <b class="${(v.di60 ?? 0) < 0 ? 'text-amber-400' : 'text-emerald-400'}">${v.di60 != null ? v.di60.toFixed(2) + '%' : '-'}</b></div><div>DI(120): <b class="${(v.di120 ?? 0) < 0 ? 'text-rose-400' : 'text-emerald-400'}">${v.di120 != null ? v.di120.toFixed(2) + '%' : '-'}</b></div>`;
+        const bName = getActiveAssetMeta().base;
+        tip.innerHTML = `<div class="font-bold text-slate-300">${v.date}</div><div>${bName}: <b>$${v.close.toFixed(2)}</b></div><div>DI(60): <b class="${(v.di60 ?? 0) < 0 ? 'text-amber-400' : 'text-emerald-400'}">${v.di60 != null ? v.di60.toFixed(2) + '%' : '-'}</b></div><div>DI(120): <b class="${(v.di120 ?? 0) < 0 ? 'text-rose-400' : 'text-emerald-400'}">${v.di120 != null ? v.di120.toFixed(2) + '%' : '-'}</b></div>`;
       } else {
         tip.classList.add('hidden');
       }
     }
+
+    // 종목 전환 이벤트 (나스닥 QQQ-QLD ↔ S&P500 VOO-UPRO)
+    document.querySelectorAll('.asset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        appState.asset = btn.dataset.asset;
+        hoverI = -1;
+        saveCache();
+        renderAll();
+      });
+    });
 
     // 이벤트 연결
     document.getElementById('btnRefresh').addEventListener('click', () => syncLive(false));
